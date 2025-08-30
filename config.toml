@@ -8,16 +8,14 @@ address = "127.0.0.1:8000"
 max_content_length = "10MB"
 upload_path = "./upload"
 timeout = "30s"
-expose_version = false
-expose_list = false
-#auth_tokens = [
-#  "super_secret_token1",
-#  "super_secret_token2",
-#]
-#delete_tokens = [
-#  "super_secret_token1",
-#  "super_secret_token3",
-#]
+expose_version = true
+expose_list = true
+auth_tokens = [
+  "dev-token-123",
+]
+delete_tokens = [
+  "dev-delete-token-123",
+]
 handle_spaces = "replace" # or "encode"
 
 [landing_page]
@@ -47,7 +45,7 @@ Command line tool is available  at https://github.com/orhun/rustypaste-cli
 content_type = "text/plain; charset=utf-8"
 
 [paste]
-random_url = { type = "petname", words = 2, separator = "-" }
+#random_url = { type = "petname", words = 2, separator = "-" }
 #random_url = { type = "alphanumeric", length = 8 }
 #random_url = { type = "alphanumeric", length = 8, no_extension = true }
 #random_url = { type = "alphanumeric", length = 6, suffix_mode = true }

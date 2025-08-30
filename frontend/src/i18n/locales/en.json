@@ -1,0 +1,65 @@
+{
+  "app": {
+    "title": "Keep Box",
+    "subtitle": "Mysterious Secret Toolbox",
+    "footer": "Files will be auto-cleaned after 7 days • For mysterious use only"
+  },
+  "secretGate": {
+    "title": "🌟 Mysterious Portal",
+    "subtitle": "Only the chosen ones may enter",
+    "placeholder": "Enter the secret word...",
+    "submitButton": "Enter Portal",
+    "invalidAnswer": "The stars reject you... Try again",
+    "hint": "Hint: The answer lies in the starlight"
+  },
+  "upload": {
+    "dragDropText": "Drag files here or click to select",
+    "textPlaceholder": "Or paste text directly here...\n\nSupport Markdown syntax:\n# Heading\n- List item\n**Bold** *Italic*\n```code```",
+    "uploadButton": "Or click to select files",
+    "supportedFormats": "Supported: Images, Documents, Text, Code"
+  },
+  "fileGrid": {
+    "title": "✨ Your Magical Files",
+    "empty": "No files yet... Upload something mysterious!",
+    "loading": "Summoning your files...",
+    "views": "views",
+    "createdAt": "Created",
+    "expiresAt": "Expires",
+    "edit": "Edit",
+    "delete": "Delete",
+    "download": "Download"
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Theme",
+    "lightTheme": "Light",
+    "darkTheme": "Dark"
+  },
+  "fileTypes": {
+    "text": "Text",
+    "image": "Image", 
+    "pdf": "PDF",
+    "ppt": "PowerPoint",
+    "markdown": "Markdown",
+    "other": "Other"
+  },
+  "operation": {
+    "title": "✨ Operations",
+    "pasteText": "Paste Text",
+    "pasteTextPlaceholder": "Enter your text here...\n\nPress Ctrl+Enter to submit",
+    "submitText": "Paste",
+    "characters": "characters",
+    "uploadFile": "Upload Files",
+    "dragDropOrClick": "Drop files here or click to browse",
+    "supportedFormats": "Images, Documents, PDF, PPT, Videos..."
+  },
+  "textNotes": {
+    "title": "Text Notes",
+    "empty": "No text files yet...",
+    "clickToView": "Click to view"
+  },
+  "fileDisplay": {
+    "title": "Files",
+    "empty": "No files yet..."
+  }
+}

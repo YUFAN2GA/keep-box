@@ -1,0 +1,21 @@
+[server]
+address = "127.0.0.1:8000"
+upload_path = "./upload"
+max_content_length = "10MB"
+timeout = "30s"
+expose_version = true
+expose_list = true
+
+[paste]
+default_extension = "txt"
+duplicate_files = true
+default_expiry = "7d"
+
+[paste.random_url]
+enabled = true
+type = "alphanumeric"
+length = 8
+
+[landing_page]
+text = "Welcome to Keep Box!"
+content_type = "text/plain"

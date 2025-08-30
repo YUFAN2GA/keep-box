@@ -102,6 +102,13 @@ impl Paste {
         header_filename: Option<String>,
         config: &Config,
     ) -> Result<String, Error> {
+        let original_file_name = header_filename.clone()
+            .or_else(|| {
+                PathBuf::from(file_name)
+                    .file_name()
+                    .and_then(|v| v.to_str())
+                    .map(|s| s.to_string())
+            });
         let file_type = infer::get(&self.data);
         if let Some(file_type) = file_type {
             for mime_type in &config.paste.mime_blacklist {
@@ -170,19 +177,26 @@ impl Paste {
                 .to_string()
         };
         let mut no_extension = false;
-        if let Some(random_url) = &config.paste.random_url {
-            if let Some(random_text) = random_url.generate() {
-                if let Some(suffix_mode) = random_url.suffix_mode {
-                    if suffix_mode {
-                        extension = format!("{random_text}.{extension}");
+        
+        // Load frontend config to check if we should preserve original filenames
+        let frontend_config = crate::frontend_config::FrontendConfig::load_or_default("frontend.toml");
+        
+        // Only use random URLs if not preserving original filenames
+        if !frontend_config.frontend.preserve_original_filename {
+            if let Some(random_url) = &config.paste.random_url {
+                if let Some(random_text) = random_url.generate() {
+                    if let Some(suffix_mode) = random_url.suffix_mode {
+                        if suffix_mode {
+                            extension = format!("{random_text}.{extension}");
+                        } else {
+                            file_name = random_text;
+                        }
                     } else {
                         file_name = random_text;
                     }
-                } else {
-                    file_name = random_text;
                 }
+                no_extension = random_url.no_extension.unwrap_or(false);
             }
-            no_extension = random_url.no_extension.unwrap_or(false);
         }
         path.set_file_name(file_name);
         if !no_extension {
@@ -192,21 +206,59 @@ impl Paste {
             file_name = header_filename;
             path.set_file_name(file_name);
         }
-        let file_name = path
+        let original_path = path.clone();
+        let mut file_name = path
             .file_name()
             .map(|v| v.to_string_lossy())
             .unwrap_or_default()
             .to_string();
-        let file_path = util::glob_match_file(path.clone())
-            .map_err(|_| IoError::other(String::from("path is not valid")))?;
-        if file_path.is_file() && file_path.exists() {
-            return Err(error::ErrorConflict("file already exists\n"));
+        
+        // Handle duplicate filenames by adding a counter
+        let mut counter = 1;
+        loop {
+            let file_path = util::glob_match_file(path.clone())
+                .map_err(|_| IoError::other(String::from("path is not valid")))?;
+            if !file_path.is_file() || !file_path.exists() {
+                break;
+            }
+            
+            // Generate new filename with counter
+            let stem = original_path.file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or("file");
+            let extension = original_path.extension()
+                .and_then(|s| s.to_str())
+                .unwrap_or("");
+            
+            if extension.is_empty() {
+                file_name = format!("{} ({})", stem, counter);
+                path.set_file_name(&file_name);
+            } else {
+                file_name = format!("{} ({}).{}", stem, counter, extension);
+                path.set_file_name(&file_name);
+            }
+            
+            counter += 1;
+            if counter > 999 {
+                return Err(error::ErrorConflict("too many duplicate files\n"));
+            }
         }
         if let Some(timestamp) = expiry_date {
             path.set_file_name(format!("{file_name}.{timestamp}"));
         }
         let mut buffer = File::create(&path)?;
         buffer.write_all(&self.data)?;
+        
+        // Save original filename metadata if it differs from stored filename
+        if let Some(original_name) = original_file_name {
+            if original_name != file_name {
+                let metadata_path = path.with_extension(format!("{}.metadata", path.extension().and_then(|s| s.to_str()).unwrap_or("")));
+                if let Ok(mut metadata_file) = File::create(&metadata_path) {
+                    let _ = metadata_file.write_all(original_name.as_bytes());
+                }
+            }
+        }
+        
         Ok(file_name)
     }
 

@@ -1,0 +1,50 @@
+.uploader-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.paste-section {
+    margin-bottom: 30px;
+}
+
+.uploader-container textarea {
+    width: 95%;
+    margin-bottom: 15px;
+    padding: 10px;
+    font-family: monospace;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.uploader-container h2 {
+    margin-top: 0;
+}
+
+.uploader-container input[type="file"] {
+    margin-bottom: 20px;
+}
+
+.uploader-container button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.uploader-container button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.error {
+    color: red;
+}
+
+.result {
+    margin-top: 20px;
+    word-wrap: break-word;
+}

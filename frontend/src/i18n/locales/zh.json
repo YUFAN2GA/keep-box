@@ -1,0 +1,65 @@
+{
+  "app": {
+    "title": "保存盒子",
+    "subtitle": "神秘人的私密工具箱",
+    "footer": "文件将在 7 天后自动清理 • 仅限神秘人使用"
+  },
+  "secretGate": {
+    "title": "🌟 神秘传送门",
+    "subtitle": "只有被选中的人才能进入",
+    "placeholder": "输入神秘咒语...",
+    "submitButton": "进入传送门",
+    "invalidAnswer": "星辰拒绝了你... 再试一次",
+    "hint": "提示: 答案隐藏在星光中"
+  },
+  "upload": {
+    "dragDropText": "拖放文件到这里或点击选择",
+    "textPlaceholder": "或直接在这里粘贴文本...\n\n支持 Markdown 语法：\n# 标题\n- 列表项\n**粗体** *斜体*\n```代码```",
+    "uploadButton": "或点击选择文件",
+    "supportedFormats": "支持: 图片、文档、文本、代码"
+  },
+  "fileGrid": {
+    "title": "✨ 你的魔法文件",
+    "empty": "还没有文件... 上传一些神秘的东西吧！",
+    "loading": "正在召唤你的文件...",
+    "views": "次查看",
+    "createdAt": "创建时间",
+    "expiresAt": "过期时间",
+    "edit": "编辑",
+    "delete": "删除",
+    "download": "下载"
+  },
+  "settings": {
+    "language": "语言",
+    "theme": "主题",
+    "lightTheme": "浅色",
+    "darkTheme": "深色"
+  },
+  "fileTypes": {
+    "text": "文本",
+    "image": "图片",
+    "pdf": "PDF",
+    "ppt": "PowerPoint",
+    "markdown": "Markdown",
+    "other": "其他"
+  },
+  "operation": {
+    "title": "✨ 操作面板",
+    "pasteText": "粘贴文本",
+    "pasteTextPlaceholder": "在这里输入文本内容...\n\n按 Ctrl+Enter 提交",
+    "submitText": "粘贴",
+    "characters": "字符",
+    "uploadFile": "上传文件",
+    "dragDropOrClick": "拖拽文件到这里或点击浏览",
+    "supportedFormats": "支持图片、文档、PDF、PPT、视频等..."
+  },
+  "textNotes": {
+    "title": "文本便签",
+    "empty": "还没有文本文件...",
+    "clickToView": "点击查看"
+  },
+  "fileDisplay": {
+    "title": "文件",
+    "empty": "还没有文件..."
+  }
+}

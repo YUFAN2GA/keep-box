@@ -1,0 +1,18 @@
+# Keep Box Frontend Configuration
+# Independent configuration for frontend-specific features
+
+[frontend]
+# File handling options
+preserve_original_filename = true  # Keep original filenames, add numbers for duplicates
+show_file_groups_by_date = true   # Group files by date in display
+enable_text_note_editing = true  # Allow inline editing of text notes
+
+[auth]
+# Authentication tokens for API access
+api_token = "dev-token-123"
+
+[display]
+# Display preferences
+max_text_preview = 120           # Maximum characters to show in text preview
+sticky_note_colors = 5          # Number of different sticky note colors
+file_card_min_width = "200px"   # Minimum width for file cards

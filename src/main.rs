@@ -4,6 +4,7 @@ use actix_web::{App, HttpServer};
 use awc::ClientBuilder;
 use hotwatch::notify::event::ModifyKind;
 use hotwatch::{Event, EventKind, Hotwatch};
+use rustypaste::api;
 use rustypaste::config::{Config, ServerConfig};
 use rustypaste::middleware::ContentLengthLimiter;
 use rustypaste::paste::PasteType;
@@ -179,6 +180,7 @@ async fn main() -> IoResult<()> {
             ))
             .wrap(ContentLengthLimiter::new(server_config.max_content_length))
             .configure(server::configure_routes)
+            .configure(api::configure_api_routes)
     })
     .bind(&server_config.address)?;
 

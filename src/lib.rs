@@ -10,6 +10,12 @@ pub mod random;
 /// Server routes.
 pub mod server;
 
+/// API routes for SPA client.
+pub mod api;
+
+/// Frontend configuration handler.
+pub mod frontend_config;
+
 /// HTTP headers.
 pub mod header;
 
