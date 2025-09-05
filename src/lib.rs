@@ -37,6 +37,15 @@ pub mod util;
 /// Custom middleware implementation.
 pub mod middleware;
 
+/// Space management for collaborative workspaces.
+pub mod spaces;
+
+/// API routes for space management.
+pub mod spaces_api;
+
+/// WebSocket handler for real-time features.
+pub mod websocket;
+
 // Use macros from tracing crate.
 #[macro_use]
 extern crate tracing;

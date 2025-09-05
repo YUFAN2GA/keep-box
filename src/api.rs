@@ -416,9 +416,7 @@ pub fn configure_api_routes(cfg: &mut web::ServiceConfig) {
 pub fn configure_frontend_routes(cfg: &mut web::ServiceConfig) {
     cfg.service(
         Files::new("/static", "./frontend/build/static")
-            .show_files_listing()
-    )
-    .default_service(web::get().to(spa_index));
+    );
 }
 
 /// Serves the React SPA static files

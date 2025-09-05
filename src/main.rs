@@ -9,13 +9,15 @@ use rustypaste::config::{Config, ServerConfig};
 use rustypaste::middleware::ContentLengthLimiter;
 use rustypaste::paste::PasteType;
 use rustypaste::server;
+use rustypaste::spaces::{SpaceManager, SessionManager};
+use rustypaste::spaces_api;
 use rustypaste::util;
 use rustypaste::CONFIG_ENV;
 use std::env;
 use std::fs;
 use std::io::Result as IoResult;
 use std::path::{Path, PathBuf};
-use std::sync::{mpsc, RwLock};
+use std::sync::{mpsc, Arc, RwLock};
 use std::thread;
 use std::time::Duration;
 use tracing_subscriber::{
@@ -32,7 +34,7 @@ extern crate tracing;
 /// * initializes the logger
 /// * creates the necessary directories
 /// * spawns the threads
-fn setup(config_folder: &Path) -> IoResult<(Data<RwLock<Config>>, ServerConfig, Hotwatch)> {
+fn setup(config_folder: &Path) -> IoResult<(Data<RwLock<Config>>, ServerConfig, Arc<SpaceManager>, Arc<SessionManager>, Hotwatch)> {
     // Load the .env file.
     dotenvy::dotenv().ok();
 
@@ -154,13 +156,24 @@ fn setup(config_folder: &Path) -> IoResult<(Data<RwLock<Config>>, ServerConfig, 
         }
     });
 
-    Ok((config, server_config, hotwatch))
+    // Initialize SpaceManager
+    let spaces_root = server_config.upload_path.join("spaces");
+    let base_url = format!("http://{}", server_config.address); // TODO: 从配置中获取正确的 URL
+    let space_manager = Arc::new(
+        SpaceManager::new(spaces_root.clone(), base_url)
+            .expect("Failed to initialize SpaceManager")
+    );
+
+    // Initialize SessionManager
+    let session_manager = Arc::new(SessionManager::new(spaces_root));
+
+    Ok((config, server_config, space_manager, session_manager, hotwatch))
 }
 
 #[actix_web::main]
 async fn main() -> IoResult<()> {
     // Set up the application.
-    let (config, server_config, _hotwatch) = setup(&PathBuf::new())?;
+    let (config, server_config, space_manager, session_manager, _hotwatch) = setup(&PathBuf::new())?;
 
     // Create an HTTP server.
     let mut http_server = HttpServer::new(move || {
@@ -174,13 +187,17 @@ async fn main() -> IoResult<()> {
             .finish();
         App::new()
             .app_data(Data::clone(&config))
+            .app_data(Data::new(Arc::clone(&space_manager)))
+            .app_data(Data::new(Arc::clone(&session_manager)))
             .app_data(Data::new(http_client))
             .wrap(Logger::new(
                 "%{r}a \"%r\" %s %b \"%{Referer}i\" \"%{User-Agent}i\" %T",
             ))
             .wrap(ContentLengthLimiter::new(server_config.max_content_length))
-            .configure(server::configure_routes)
+            .configure(api::configure_frontend_routes)
             .configure(api::configure_api_routes)
+            .configure(spaces_api::configure_routes)
+            .configure(server::configure_routes)
     })
     .bind(&server_config.address)?;
 

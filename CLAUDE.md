@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Rustypaste** is a minimal file upload/pastebin service written in Rust using the Actix web framework. It allows users to upload files, URLs, and create one-shot links with optional expiration times. The project includes both a Rust backend server and a React frontend located in the `frontend/` directory.
+**Keep Box** is an instant collaboration space platform that evolved from Rustypaste. It provides zero-barrier collaborative workspaces for temporary group interactions, supporting mixed online/offline scenarios and multi-device sharing. The platform combines file sharing, real-time chat, collaborative whiteboard, and 3D avatar video chat in a single accessible space.
+
+**Evolution Path**: Simple file sharing → Instant collaboration space with 3D avatars and real-time tools
 
 ## Development Commands
 
@@ -46,6 +48,85 @@ cd frontend && npm start
 # Build frontend for production
 cd frontend && npm run build
 ```
+
+### Development vs Production Deployment
+
+**Development Mode:**
+```bash
+# Run backend directly (foreground process)
+cargo run
+# or with specific config
+CONFIG=config.toml ./target/debug/keep-box
+
+# Optional: Run frontend dev server separately (port 3000, proxies to backend:8000)
+cd frontend && npm start
+```
+
+**Production Deployment on Ubuntu:**
+- Uses systemd service for process management
+- Runs as dedicated `keep-box` system user for security isolation
+- Automatic startup, monitoring, and restart capabilities
+- Static file serving integrated into backend (no separate frontend server needed)
+- See `release/QUICKSTART.md` for detailed deployment principles and `release/deploy.sh` for automated setup
+
+## 📁 Project Management Framework
+
+### 📋 Document Index - Understanding Current Progress
+
+**For New Team Members or Project Updates:**
+
+1. **Start Here - Current Status**: 
+   - Read [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) for project overview and document index
+   - Check [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) for current version progress and next milestones
+
+2. **Understanding the Vision**:
+   - [PRD.md](./PRD.md) - Complete product requirements and business model
+   - [TECHNICAL_ROADMAP.md](./TECHNICAL_ROADMAP.md) - Technical implementation path and architecture decisions
+
+3. **Daily Development Work**:
+   - This file (CLAUDE.md) - Development commands and technical guidelines
+   - [TESTING_STRATEGY.md](./TESTING_STRATEGY.md) - Testing approach and quality gates
+
+4. **Release Management**:
+   - [CHANGELOG.md](./CHANGELOG.md) - Version history and release notes
+
+### 🎯 Quick Project Status Check
+
+```bash
+# Check current development phase
+grep -A 10 "## 📅 开发时间线概览" DEVELOPMENT_PLAN.md
+
+# See what's currently in progress  
+grep -B 2 -A 5 "🔄 计划中\|进行中" DEVELOPMENT_PLAN.md
+
+# Check recent changes
+head -20 CHANGELOG.md
+
+# Verify all tests pass
+cargo test -- --test-threads 1 && cd frontend && npm test
+```
+
+### 📊 Current Development Phase
+
+**We are currently in**: v1.1 - Collaboration Foundation (Week 1-2)
+
+**Key Focus**: Building space management system and WebSocket real-time communication
+
+**Next Major Milestone**: v1.2 - Real-time collaboration tools (chat + whiteboard)
+
+### 🔍 Finding Relevant Files for Current Work
+
+**Space Management (v1.1)**:
+- Backend: `src/api/spaces.rs`, `src/websocket/mod.rs`, `src/database/`
+- Frontend: `frontend/src/stores/spaceStore.ts`, `frontend/src/hooks/useWebSocket.ts`
+- Tests: `tests/integration/space-*.rs`, `frontend/src/__tests__/`
+
+**Real-time Collaboration (v1.2 upcoming)**:
+- Backend: `src/websocket/collaboration.rs`, `src/api/realtime.rs`
+- Frontend: `frontend/src/components/Collaboration/`, `frontend/src/hooks/useWhiteboard.ts`
+
+**3D Avatar System (v2.0 future)**:
+- Frontend: `frontend/src/components/Avatar/`, `frontend/src/utils/webrtc.ts`
 
 ## Architecture
 

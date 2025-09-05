@@ -26,27 +26,27 @@
 }
 
 .file-display-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .file-card {
-  background: transparent;
+  background: none;
   border: none;
-  padding: 0.25rem;
-  transition: all 0.2s ease;
+  padding: 0.75rem 0;
   position: relative;
   cursor: pointer;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
+  text-align: left;
+  height: auto;
+  width: 100%;
 }
 
 .file-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  background: none;
 }
 
 /* 移除颜色边框，改为更简洁的设计 */
@@ -72,14 +72,14 @@
 }
 
 .file-icon {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-shrink: 0;
   overflow: hidden;
-  margin-bottom: 0.5rem;
+  margin-right: 1rem;
   background: transparent;
 }
 
@@ -150,28 +150,29 @@
 }
 
 .file-info {
-  width: 100%;
   flex: 1;
+  display: flex;
+  align-items: center;
 }
 
 .file-name {
-  color: var(--text-primary);
-  font-size: 0.75rem;
+  color: #ffffff;
+  font-size: 0.9rem;
   font-weight: 400;
   margin: 0;
-  line-height: 1.2;
-  word-break: break-word;
-  text-align: center;
-  padding: 0 0.25rem;
+  line-height: 1.4;
+  word-break: break-all;
+  text-align: left;
+  padding: 0;
   white-space: normal;
+  overflow-wrap: anywhere;
+  width: 100%;
 }
 
 .file-actions {
-  position: absolute;
-  bottom: 0.25rem;
-  right: 0.25rem;
   display: flex;
-  gap: 0.25rem;
+  gap: 0.5rem;
+  margin-left: 1rem;
   opacity: 0;
   transition: opacity 0.2s ease;
 }

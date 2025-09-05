@@ -141,9 +141,9 @@ const FileDisplay: React.FC<FileDisplayProps> = ({ files, onEdit, onDelete, copi
             </div>
             
             <div className="file-info">
-              <h4 className="file-name" title={file.originalName || file.name}>
+              <div className="file-name" title={file.originalName || file.name}>
                 {file.originalName || file.name}
-              </h4>
+              </div>
             </div>
             
             <div className="file-actions">
