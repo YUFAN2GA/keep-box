@@ -1,9 +1,9 @@
 [package]
-name = "rustypaste"
-version = "0.16.1"
+name = "keep-box"
+version = "0.1.0-alpha"
 edition = "2021"
-description = "A minimal file upload/pastebin service"
-authors = ["Orhun Parmaksız <orhunparmaksiz@gmail.com>"]
+description = "Instant collaborative workspace platform with file-based architecture"
+authors = ["Keep Box Team"]
 license = "MIT"
 readme = "README.md"
 homepage = "https://github.com/orhun/rustypaste"
